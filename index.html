@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamal ELECTRONICS - Masaka City</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #1a73e8;
+            --dark-blue: #0d62d9;
+            --light-blue: #e8f0fe;
+            --dark-text: #333;
+            --light-text: #fff;
+            --gray-bg: #f8f9fa;
+            --border-color: #ddd;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--gray-bg);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        header {
+            background-color: var(--light-text);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+            padding: 10px 0;
+        }
+        
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--light-text);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+            font-weight: 700;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== NAVIGATION STYLES ===== */
+        nav {
+            background-color: var(--primary-blue); /* Blue color as requested */
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-links a.active {
+            background-color: var(--dark-blue);
+            font-weight: 600;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* ===== MAIN CONTENT STYLES ===== */
+        main {
+            min-height: calc(100vh - 200px);
+            padding: 40px 0;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background:  
+                        url('images/JAMAL\ ELECTRONICS.png');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-text);
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+            padding: 2px 0px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+        }
+        
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            font-size: 2rem;
+            color: var(--dark-text);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature {
+            background-color: var(--light-text);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* ===== ABOUT PAGE STYLES ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .team {
+            margin-top: 50px;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            background-color: var(--light-text);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-member img{
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary-blue);
+        }
+        
+        .team-member h3 {
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            color: #666;
+        }
+        
+        /* ===== SERVICES PAGE STYLES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light-text);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-size: 3.5rem;
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* ===== PRODUCTS PAGE STYLES ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--light-text);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* ensure any overflow is clipped inside the card */
+            position: relative;
+        }
+
+        /* Make images fill the card area exactly without distortion.
+           object-fit: cover crops the image while preserving aspect ratio. */
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            /* Use contain so images fit inside the card without being cropped. */
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            background-color: transparent; /* keeps card background visible if image aspect ratio differs */
+        }
+        
+        .product-image i {
+            font-size: 4rem;
+            color: var(--primary-blue);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.25rem;
+            margin: 10px 0;
+        }
+        
+        /* ===== CONTACT PAGE STYLES ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+   
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-detail i {
+            margin-right: 10px;
+            color: var(--primary-blue);
+            width: 20px;
+        }
+        
+        .map {
+            margin-top: 30px;
+            height: 200px;
+            background-color: var(--light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+        
+        .contact-form {
+            background-color: var(--light-text);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background-color: #1a237e;
+            color: var(--light-text);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-blue);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-text);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .features,
+            .services-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">
+                    <i class= <img src="images/phone.jpg"></i>
+                    <h1>Jamal ELECTRONICS</h1>
+                </div>
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +256 712 345 678</span>
+                    <span><i class="fas fa-envelope"></i> info@jamalelectronics.com</span>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container nav-container">
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <h2>Welcome to Jamal ELECTRONICS</h2>
+                    <p>Your trusted partner for all electronic needs in Masaka City and beyond. Quality products and exceptional service guaranteed.</p>
+                    <a href="#" class="btn" data-page="products">Shop Now</a>
+                </div>
+                
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Quality Guarantee</h3>
+                        <p>All our products come with warranty and quality assurance.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-tools"></i>
+                        <h3>Expert Repair Services</h3>
+                        <p>Our technicians are certified and experienced in all types of electronics.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Fast Delivery</h3>
+                        <p>We offer quick and reliable delivery services across Masaka City.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Support</h3>
+                        <p>Our customer support team is always ready to assist you.</p>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Featured Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                             <img src="images/laptop.webp" alt="">
+                        </div>
+                        <div class="product-content">
+                            <h3>Laptop Computers</h3>
+                            <p>High-performance laptops for work and gaming.</p>
+                            <div class="price">From UGX 600,000 Shillings</div>
+                            <a href="#" class="btn" data-page="products">View Details</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/phone.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Smartphones</h3>
+                            <p>Latest smartphones with advanced features.</p>
+                            <div class="price">From UGX 500,000 Shilling</div>
+                            <a href="#" class="btn" data-page="products">View Details</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/laptop.png">
+                        </div>
+                        <div class="product-content">
+                            <h3>Smart TVs</h3>
+                            <p>Crystal clear displays with smart features.</p>
+                            <div class="price">From UGX 350,000 Shilling</div>
+                            <a href="#" class="btn" data-page="products">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section id="about" class="page">
+                <h2 class="section-title">About Us</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Jamal ELECTRONICS was established in 2010 with a vision to provide high-quality electronic products and services to the people of Masaka City. Over the years, we have grown to become one of the most trusted electronics retailers in the region.</p>
+                        <p>Our commitment to quality, customer satisfaction, and after-sales support has earned us a loyal customer base. We work with reputable brands and suppliers to ensure our customers get the best value for their money.</p>
+                        <p>At Jamal ELECTRONICS, we believe in innovation and staying ahead of technology trends to serve our customers better. Our team of experts is always ready to assist you with your electronic needs.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/head.jpg" alt="Our Store">
+                    </div>
+                </div>
+                
+                <div class="team">
+                    <h2 class="section-title">Our Team</h2>
+                    <div class="team-members">
+                        <div class="team-member">
+                            <img src="images/person1.jpg" alt="Team Member">
+                            <h3>Jamal Ahmed</h3>
+                            <p>Founder & CEO</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="images/person2.jpg" alt="Team Member">
+                            <h3>Sarah Nalwoga</h3>
+                            <p>Sales Manager</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="images/person3.jpg" alt="Team Member">
+                            <h3>David Ssemwogerere</h3>
+                            <p>Technical Director</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="images/person4.jpg" alt="Team Member">
+                            <h3>Grace Nakato</h3>
+                            <p>Customer Service</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Page -->
+            <section id="services" class="page">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/Repaire.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>Electronic Repairs</h3>
+                            <p>We repair all types of electronic devices including smartphones, laptops, TVs, and home appliances. Our technicians are certified and use genuine parts.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/auto.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>Home Automation</h3>
+                            <p>Transform your home with our smart home solutions. We install and configure smart lighting, security systems, and entertainment systems.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/net.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>Network Installation</h3>
+                            <p>We design and install reliable network solutions for homes and businesses. Our services include WiFi setup, LAN cabling, and server configuration.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/network.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>Satellite TV Installation</h3>
+                            <p>Professional installation of satellite TV systems with optimal signal quality. We service all major satellite TV providers.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/cctv.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>CCTV Installation</h3>
+                            <p>Enhance your security with our professional CCTV installation services. We offer both wired and wireless solutions.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="images/techinical support.jpg">
+                        </div>
+                        <div class="service-content">
+                            <h3>Technical Support</h3>
+                            <p>Our technical support team is available to help with any electronic device issues. We offer both on-site and remote support options.</p>
+                            <a href="#" class="btn" data-page="contact">Book Service</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Page -->
+            <section id="products" class="page">
+                <h2 class="section-title">Our Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/repare.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Laptops & Computers</h3>
+                            <p>From gaming rigs to business laptops, we have the perfect computer for your needs.</p>
+                            <div class="price">Starting at $450</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/nokia.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Smartphones & Tablets</h3>
+                            <p>Latest models from top brands with warranty and after-sales support.</p>
+                            <div class="price">Starting at $150</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/smart.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Televisions</h3>
+                            <p>Smart TVs, LED TVs, and home theater systems for immersive entertainment.</p>
+                            <div class="price">Starting at $250</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/head.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Audio Equipment</h3>
+                            <p>High-quality speakers, headphones, and sound systems for music lovers.</p>
+                            <div class="price">Starting at $50</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/net.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Gaming Consoles</h3>
+                            <p>Latest gaming consoles, accessories, and games for ultimate gaming experience.</p>
+                            <div class="price">Starting at $300</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/drone.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Cameras & Drones</h3>
+                            <p>Professional cameras, lenses, and drones for photography and videography.</p>
+                            <div class="price">Starting at $200</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/home appliances.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Home Appliances</h3>
+                            <p>Energy-efficient refrigerators, washing machines, and kitchen appliances.</p>
+                            <div class="price">Starting at $180</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/routers.jpg">
+                        </div>
+                        <div class="product-content">
+                            <h3>Networking Equipment</h3>
+                            <p>Routers, switches, and networking accessories for home and business use.</p>
+                            <div class="price">Starting at $40</div>
+                            <a href="#" class="btn" data-page="contact">Inquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Plot 45, Masaka Road, Masaka City, Uganda</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <span>+256 712 345 678</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <span>info@jamalelectronics.com</span>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Mon - Sat: 8:00 AM - 7:00 PM</span>
+                            </div>
+                        </div>
+                        
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        
+                      
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Jamal ELECTRONICS</h3>
+                    <p>Your trusted partner for quality electronic products and services in Masaka City since 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="services">Services</a></li>
+                        <li><a href="#" data-page="products">Products</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Electronic Repairs</a></li>
+                        <li><a href="#">Home Automation</a></li>
+                        <li><a href="#">Network Installation</a></li>
+                        <li><a href="#">Satellite TV Installation</a></li>
+                        <li><a href="#">CCTV Installation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Plot 45, Masaka Road, Masaka City</li>
+                        <li><i class="fas fa-phone"></i> +256 712 345 678</li>
+                        <li><i class="fas fa-envelope"></i> info@jamalelectronics.com</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 8:00 AM - 7:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Jamal ELECTRONICS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link, .footer-links a[data-page]');
+            const pages = document.querySelectorAll('.page');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinksContainer = document.querySelector('.nav-links');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                navLinksContainer.classList.remove('active');
+            }
+            
+            // Add click event to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Scroll to top when navigating
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
